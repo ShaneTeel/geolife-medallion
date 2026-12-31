@@ -65,7 +65,7 @@ All tables live in `<catalog>.<schema>`, which comes from the bundle target.
 ## Getting started
 
 ```bash
-bash setup.sh dev                          # install the package + dev tools into an active venv
+uv sync                                    # create .venv from uv.lock (package + dev tools)
 databricks auth login --host <workspace>   # sign in once
 bash deploy.sh dev geolife_medallion           # test, validate, deploy to dev, run the job
 ```

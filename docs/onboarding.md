@@ -46,11 +46,13 @@ You need Python 3.12, the [Databricks CLI](https://docs.databricks.com/dev-tools
 
 ```bash
 git clone <repo-url> && cd <repo>
-python -m venv .venv && source .venv/Scripts/activate
-bash setup.sh dev
+uv sync                          # creates .venv with the exact versions in uv.lock
+source .venv/Scripts/activate    # so `python` and `pytest` use .venv
 ```
 
-**You should see** `Done. Setup completed successfully.`
+**You should see** uv resolve and install the packages, ending with the project itself
+(`+ geolife-medallion`). `bash setup.sh` does the same thing. If you'd rather not activate,
+prefix commands with `uv run` (e.g. `uv run pytest`).
 
 ### Step 2: Sign in to Databricks
 
@@ -165,7 +167,7 @@ These are real problems hit while building this repo.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Spark starts locally with Java errors, or Databricks Connect breaks | `pyspark` was installed with pip | `pip uninstall pyspark`, then reinstall: `bash setup.sh dev`. Databricks Connect provides `pyspark`. |
+| Spark starts locally with Java errors, or Databricks Connect breaks | `pyspark` was installed separately | Run `uv sync`; it removes anything not in `uv.lock`. Databricks Connect provides `pyspark`. |
 | Deploy fails creating the dev schema | No permission to create schemas in the catalog | Ask a workspace admin for `CREATE SCHEMA` on `workspace`, or to create the schema for you. |
 | Many tests show as *skipped* | They need Spark | Expected. Run `pytest --databricks` to include them. |
 | Job succeeds, but tables are empty | Nothing in the landing volume | Step 5. Deploying never copies data. |

@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --frozen pytest -q --no-cov 1>&2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -48,6 +48,7 @@ fi
 
 step "Checking tools and sign-in..."
 command -v databricks >/dev/null || fail "Databricks CLI not found. Install it and restart your terminal."
+command -v uv >/dev/null || fail "uv not found (runs the tests and builds the wheel). See https://docs.astral.sh/uv/"
 databricks current-user me --output json >/dev/null \
     || fail "Not signed in. Run: databricks auth login --host <workspace-url>"
 echo "    Signed in as: $(databricks current-user me --output json | python -c 'import sys,json; print(json.load(sys.stdin)["userName"])')"
@@ -75,7 +76,8 @@ if [[ "$skip_tests" == true ]]; then
     step "Skipping tests (--skip-tests)."
 else
     step "Running offline tests (smoke, unit, stage)..."
-    python -m pytest -q || fail "Tests failed. Fix them or rerun with --skip-tests."
+    # uv runs them in .venv with the locked versions; no need to activate anything first.
+    uv run --locked pytest -q || fail "Tests failed. Fix them or rerun with --skip-tests."
 fi
 
 # ---------------------------------------------------------------------------
