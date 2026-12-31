@@ -106,4 +106,4 @@ def _make_staypoint(records: pd.DataFrame) -> dict:
 
 def _minutes(td: np.timedelta64) -> float:
     """Convert a numpy timedelta to minutes."""
-    return td / np.timedelta64(1, "m")
+    return float(td / np.timedelta64(1, "m"))

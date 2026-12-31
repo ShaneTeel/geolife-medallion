@@ -46,8 +46,8 @@ deploy.sh, setup.sh   standard deploy and install scripts
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/Scripts/activate   # Windows Git Bash; use .venv/bin/activate elsewhere
-bash setup.sh dev                                        # editable install + dev dependency group
+uv sync                                 # creates .venv from uv.lock (project + dev group)
+uv run pytest                           # offline tests; prefix any tool with `uv run`
 databricks auth login --host <workspace-url>
 ```
 
@@ -55,8 +55,12 @@ Your dev tables go in a personal schema, `workspace.<short_name>` (derived from 
 name). `deploy.sh` creates it on your first dev deploy if it doesn't exist. It is deliberately
 not a bundle resource, so `bundle destroy` can never drop your schema.
 
-Don't `pip install pyspark`. Databricks Connect provides it, and a standalone install conflicts
-with Databricks Connect.
+`bash setup.sh` does the same `uv sync`, with a check that uv is installed. To run tools without
+`uv run`, activate the venv: `source .venv/Scripts/activate` (Git Bash; `.venv/bin/activate`
+elsewhere). `deploy.sh` calls `python -m pytest`, so activate it before deploying.
+
+Never add `pyspark` as a dependency. Databricks Connect provides it, and a standalone install
+conflicts with Databricks Connect.
 
 ## Deploy and run
 
