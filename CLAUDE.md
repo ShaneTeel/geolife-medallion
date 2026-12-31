@@ -40,7 +40,6 @@ uv run ruff check src tests                    # lint (line length 100; rules E,
 uv run mypy                                    # configured for src/ and tests/
 uv run zensical serve                          # docs site (zensical.toml, mkdocstrings over src/); CI publishes to GitHub Pages on push to main
 
-# deploy.sh calls `python -m pytest`: activate .venv first (source .venv/Scripts/activate)
 bash deploy.sh                          # tests → validate → create dev schema if missing → deploy to dev
 bash deploy.sh dev geolife_medallion        # ...then run the job
 bash deploy.sh --skip-tests             # skip tests while iterating

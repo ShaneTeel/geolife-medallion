@@ -47,7 +47,7 @@ You need Python 3.12, the [Databricks CLI](https://docs.databricks.com/dev-tools
 ```bash
 git clone <repo-url> && cd <repo>
 uv sync                          # creates .venv with the exact versions in uv.lock
-source .venv/Scripts/activate    # so `python`, `pytest` and deploy.sh use .venv
+source .venv/Scripts/activate    # so `python` and `pytest` use .venv
 ```
 
 **You should see** uv resolve and install the packages, ending with the project itself

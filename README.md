@@ -57,7 +57,7 @@ not a bundle resource, so `bundle destroy` can never drop your schema.
 
 `bash setup.sh` does the same `uv sync`, with a check that uv is installed. To run tools without
 `uv run`, activate the venv: `source .venv/Scripts/activate` (Git Bash; `.venv/bin/activate`
-elsewhere). `deploy.sh` calls `python -m pytest`, so activate it before deploying.
+elsewhere).
 
 Never add `pyspark` as a dependency. Databricks Connect provides it, and a standalone install
 conflicts with Databricks Connect.
