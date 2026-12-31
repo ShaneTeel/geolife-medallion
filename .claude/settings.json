@@ -1,11 +1,14 @@
 {
+  "permissions": {
+    "ask": ["Edit(**/tests/**)"]
+  },
   "hooks": {
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --frozen pytest -q --no-cov 1>&2 || exit 2"
+            "command": "grep -Eq '\"stop_hook_active\" *: *true' && exit 0; uv run --frozen pytest -q --no-cov 1>&2 || { echo 'Offline tests failed (output above). If your own change caused it, fix the code. Otherwise, or if a test itself looks wrong, stop and tell the user; do not edit tests to make them pass.' >&2; exit 2; }"
           }
         ]
       }
