@@ -167,6 +167,11 @@ in `jobs/` (entry points) and `schemas/` (contracts). Each job task in the YAML 
   there is no automated e2e suite.
 - Any test requesting the `spark` fixture is auto-marked `databricks` and skipped by default.
 - Keep test file names unique (pytest is not configured with `--import-mode=importlib`).
+- **Failing tests (for Claude Code):** a Stop hook in `.claude/settings.json` blocks ending a turn while
+  offline tests fail, once; the next stop is allowed. Fix the code if your own change caused the
+  failure. Otherwise, or if the test itself looks wrong, stop and report to the user. Never change a
+  test's expected values, or what the code under test is meant to do, without asking first
+  (edits under `tests/` prompt for approval).
 
 ## Tables (dev: `workspace.<short_name>.*`)
 
